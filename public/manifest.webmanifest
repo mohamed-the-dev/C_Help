@@ -1,0 +1,23 @@
+{
+  "name": "C_Help — Beach Safety",
+  "short_name": "C_Help",
+  "description": "Live beach flags, family-safe routing and Eco-Guardian reports.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#032b3a",
+  "theme_color": "#032b3a",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "682x683",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

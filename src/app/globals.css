@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ocean-950: #032b3a;
+  --ocean-900: #064150;
+  --ocean-800: #085665;
+  --lagoon: #13b9a7;
+  --lagoon-dark: #0b8f83;
+  --sand: #e9d8b4;
+  --mist: #f4f8f6;
+  --ink: #06222e;
+  --signal-green: #16803f;
+  --signal-amber: #c98a00;
+  --signal-red: #c72c2c;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ocean: var(--ocean-950);
+  --color-ocean-900: var(--ocean-900);
+  --color-ocean-800: var(--ocean-800);
+  --color-lagoon: var(--lagoon);
+  --color-lagoon-dark: var(--lagoon-dark);
+  --color-sand: var(--sand);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ocean-950);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background: var(--mist);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-heading), system-ui, sans-serif;
+}
+
+/* Signal strip: the recurring visual motif of the product. */
+.signal-strip {
+  display: flex;
+  height: 6px;
+  width: 100%;
+  overflow: hidden;
+}
+.signal-strip > span { flex: 1; }
+
+.hairline {
+  border-color: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.card {
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-radius: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--lagoon);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet marker labels */
+.beach-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgb(3 43 58 / 35%);
+  color: #fff;
+  font: 700 12px/1 var(--font-body), sans-serif;
+}
+.beach-pin span { transform: rotate(45deg); }
+.beach-pin.is-selected {
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 0 0 5px rgb(19 185 167 / 35%), 0 3px 10px rgb(3 43 58 / 40%);
 }

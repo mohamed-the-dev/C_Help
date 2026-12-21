@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# C_Help
 
-## Getting Started
+A beach-safety PWA with a citizen app and a command center.
 
-First, run the development server:
+C_Help shows live safety flags from a buoy simulator, helps families find suitable beaches, issues QR spot tickets, collects ratings and Eco-Guardian reports, and tracks points/rewards and impact.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `/` — coast map, live flags, family filter, Eco-GPS routing
+- `/demo` — virtual buoy simulator (posts to `/api/ingest` every 8s when started)
+- `/tickets` — reserve a spot and generate a scannable QR ticket
+- `/rating` — cleanliness, safety and data-accuracy ratings
+- `/reports` — Eco-Guardian reports routed to the responsible authority
+- `/rewards` — points ledger and rewards
+- `/command` — command center, alerts, verification and CSV export
 
-## Learn More
+## Modes
 
-To learn more about Next.js, take a look at the following resources:
+The app runs in local demo mode by default. Add `?demo=1` to any page to force the local demo store even when Supabase is configured.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Cloud mode requires:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+NEXT_PUBLIC_SUPABASE_URL=...
+SUPABASE_SERVICE_ROLE_KEY=...
+```
 
-## Deploy on Vercel
+## Checks
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npx vitest run
+npx tsc --noEmit
+npm run lint
+npm run build
+```
