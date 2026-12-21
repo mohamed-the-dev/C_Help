@@ -1,5 +1,7 @@
 # C_Help
 
+**Live demo:** https://c-help-mohamed-ayman1.vercel.app
+
 A beach-safety PWA with a citizen app and a command center.
 
 C_Help shows live safety flags from a buoy simulator, helps families find suitable beaches, issues QR spot tickets, collects ratings and Eco-Guardian reports, and tracks points/rewards and impact.
