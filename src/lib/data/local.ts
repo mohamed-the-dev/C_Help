@@ -37,19 +37,35 @@ interface Store {
   seq: number
 }
 
+const DEMO_SEED: Record<string, { ntu: number; temp: number; battery: number; occupancy: number; incoming: number }> = {
+  'beach-01': { ntu: 18, temp: 26, battery: 92, occupancy: 28, incoming: 6 },
+  'beach-02': { ntu: 24, temp: 27, battery: 88, occupancy: 44, incoming: 9 },
+  'beach-03': { ntu: 46, temp: 27, battery: 84, occupancy: 61, incoming: 14 },
+  'beach-04': { ntu: 14, temp: 26, battery: 95, occupancy: 35, incoming: 7 },
+  'beach-05': { ntu: 38, temp: 28, battery: 79, occupancy: 52, incoming: 11 },
+  'beach-06': { ntu: 72, temp: 29, battery: 73, occupancy: 67, incoming: 8 },
+  'beach-07': { ntu: 22, temp: 27, battery: 90, occupancy: 58, incoming: 16 },
+  'beach-08': { ntu: 12, temp: 26, battery: 96, occupancy: 24, incoming: 4 },
+  'beach-09': { ntu: 55, temp: 28, battery: 81, occupancy: 49, incoming: 10 },
+  'beach-10': { ntu: 29, temp: 27, battery: 87, occupancy: 39, incoming: 8 },
+  'beach-11': { ntu: 83, temp: 29, battery: 68, occupancy: 33, incoming: 5 },
+  'beach-12': { ntu: 41, temp: 28, battery: 76, occupancy: 47, incoming: 12 },
+}
+
 function freshStore(): Store {
   const states = new Map<string, BeachState>()
   for (const beach of SEED_BEACHES) {
+    const seed = DEMO_SEED[beach.id] ?? { ntu: 20, temp: 26, battery: 85, occupancy: 30, incoming: 5 }
     states.set(beach.id, {
       beachId: beach.id,
-      flag: 'GREEN',
-      turbidityNTU: 12 + (Number(beach.id.slice(-2)) % 8),
-      temperatureC: 24 + (Number(beach.id.slice(-2)) % 5),
-      batteryPct: 82,
-      occupancy: 20 + (Number(beach.id.slice(-2)) % 5) * 7,
-      incoming: 4,
+      flag: classifyFlag(seed.ntu),
+      turbidityNTU: seed.ntu,
+      temperatureC: seed.temp,
+      batteryPct: seed.battery,
+      occupancy: seed.occupancy,
+      incoming: seed.incoming,
       predictedOccupancy: 0,
-      lastReadingAt: null,
+      lastReadingAt: new Date(Date.now() - (Number(beach.id.slice(-2)) % 6) * 90_000).toISOString(),
       flagOverride: null,
     })
   }

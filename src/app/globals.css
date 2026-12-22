@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root {
   /* Coast palette: deep ink + sea-glass + drift sand + coral signal */
@@ -90,6 +90,58 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
+/* Motion */
+@keyframes fade-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes soft-pop {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes live-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 159, 147, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(63, 159, 147, 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.reveal {
+  animation: fade-rise 0.55s ease-out both;
+}
+.reveal-delay-1 { animation-delay: 0.08s; }
+.reveal-delay-2 { animation-delay: 0.16s; }
+.reveal-delay-3 { animation-delay: 0.24s; }
+
+.stagger > * {
+  animation: fade-rise 0.45s ease-out both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+
+.card-hover {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(24, 49, 47, 0.07);
+  border-color: color-mix(in srgb, var(--lagoon) 30%, transparent);
+}
+
+.live-dot {
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
+
+.soft-pop {
+  animation: soft-pop 0.35s ease-out both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -109,10 +161,15 @@ textarea:focus-visible {
   box-shadow: 0 2px 8px rgb(13 47 47 / 30%);
   color: #fff;
   font: 700 12px/1 var(--font-body), sans-serif;
+  transition: width 0.18s ease, height 0.18s ease, box-shadow 0.18s ease;
 }
 .beach-pin span { transform: rotate(45deg); }
 .beach-pin.is-selected {
   width: 38px;
   height: 38px;
-  box-shadow: 0 0 0 5px rgb(63 159 147 / 28%), 0 3px 10px rgb(13 47 47 / 35%);
+  box-shadow: 0 0 0 6px rgb(63 159 147 / 22%), 0 4px 12px rgb(13 47 47 / 35%);
+}
+.beach-pin:hover {
+  width: 34px;
+  height: 34px;
 }

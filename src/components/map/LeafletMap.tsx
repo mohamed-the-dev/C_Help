@@ -34,7 +34,7 @@ export default function LeafletMap({
   onSelect: (id: string) => void
 }) {
   const selected = beaches.find((b) => b.id === selectedId)
-  const center: [number, number] = [31.21, 29.96]
+  const center: [number, number] = [31.245, 29.96]
 
   return (
     <MapContainer

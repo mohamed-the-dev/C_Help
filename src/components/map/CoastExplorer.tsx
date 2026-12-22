@@ -106,11 +106,16 @@ export function CoastExplorer() {
   return (
     <div className="space-y-6">
       {/* Live signal board */}
-      <section className="grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-3 stagger">
         {(['GREEN', 'YELLOW', 'RED'] as const).map((flag) => (
-          <div key={flag} className="card flex items-center justify-between px-5 py-4">
-            <FlagBadge flag={flag} />
-            <span className="font-display text-3xl font-extrabold tabular-nums">
+          <div key={flag} className="card card-hover flex items-center justify-between px-5 py-4">
+            <div className="flex items-center gap-3">
+              <FlagBadge flag={flag} />
+              <span className="text-xs text-ink/45">
+                {flag === 'GREEN' ? 'swim' : flag === 'YELLOW' ? 'caution' : 'closed'}
+              </span>
+            </div>
+            <span className="font-display text-3xl font-extrabold tabular-nums text-ink">
               {counts[flag]}
             </span>
           </div>
@@ -118,7 +123,17 @@ export function CoastExplorer() {
       </section>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="card overflow-hidden" aria-label="Beach map">
+        <section className="card reveal overflow-hidden" aria-label="Beach map">
+          <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
+            <div>
+              <p className="font-display text-lg font-bold text-ink">Coast map</p>
+              <p className="text-xs text-ink/50">Checkpoints on the shoreline. Tap a pin for details.</p>
+            </div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-mist px-3 py-1 text-xs font-semibold text-ink/65">
+              <span className="live-dot h-2 w-2 rounded-full bg-lagoon" />
+              Live
+            </span>
+          </div>
           <div className="h-[420px] w-full sm:h-[520px]">
             <BeachMap
               beaches={beaches}
@@ -159,9 +174,9 @@ export function CoastExplorer() {
         </section>
 
         <aside className="space-y-4">
-          <section className="card">
+          <section className="card reveal reveal-delay-1">
             <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
-              <h2 className="font-display text-lg font-bold">
+              <h2 className="font-display text-lg font-bold text-ink">
                 {filter === 'FAMILY' ? 'Family beaches' : filter === 'SAFEST' ? 'Nearest & safest' : 'All beaches'}
               </h2>
               <button
@@ -191,7 +206,7 @@ export function CoastExplorer() {
                         selectedId === beach.id && 'bg-mist',
                       )}
                     >
-                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ocean/5 text-xs font-bold text-ocean/60">
+                      <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ocean/6 text-xs font-bold text-ocean/65">
                         {i + 1}
                       </span>
                       <span className="min-w-0 flex-1">

@@ -3,11 +3,11 @@ import { CoastExplorer } from '@/components/map/CoastExplorer'
 export default function HomePage() {
   return (
     <div>
-      <section className="border-b border-ink/10 bg-ocean text-white">
+      <section className="overflow-hidden border-b border-ink/10 bg-ocean text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
-          <div>
+          <div className="reveal">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-sand">
-              <span className="h-2 w-2 rounded-full bg-lagoon" />
+              <span className="live-dot h-2 w-2 rounded-full bg-lagoon" />
               Live beach conditions
             </p>
             <h1 className="font-display mt-5 max-w-3xl text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-6xl">
@@ -17,7 +17,7 @@ export default function HomePage() {
               Check safety flags, find a family-friendly spot, reserve a place, and help keep the coast clean.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3 border-t border-white/12 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+          <div className="reveal reveal-delay-2 grid grid-cols-3 gap-3 border-t border-white/12 pt-5 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
             <div>
               <p className="font-display text-2xl font-extrabold text-sand">12</p>
               <p className="mt-1 text-xs leading-relaxed text-white/60">beaches on the map</p>
