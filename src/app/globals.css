@@ -1,17 +1,20 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --ocean-950: #032b3a;
-  --ocean-900: #064150;
-  --ocean-800: #085665;
-  --lagoon: #13b9a7;
-  --lagoon-dark: #0b8f83;
-  --sand: #e9d8b4;
-  --mist: #f4f8f6;
-  --ink: #06222e;
-  --signal-green: #16803f;
-  --signal-amber: #c98a00;
-  --signal-red: #c72c2c;
+  /* Coast palette: deep ink + sea-glass + drift sand + coral signal */
+  --ocean-950: #0d2f2f;
+  --ocean-900: #164041;
+  --ocean-800: #1f5654;
+  --lagoon: #3f9f93;
+  --lagoon-dark: #2d7f76;
+  --sand: #efe3c8;
+  --sand-deep: #d9c7a1;
+  --coral: #d97a5a;
+  --mist: #f7f5ef;
+  --ink: #18312f;
+  --signal-green: #2f8f5b;
+  --signal-amber: #d39a2a;
+  --signal-red: #d45a4a;
 }
 
 @theme inline {
@@ -21,6 +24,8 @@
   --color-lagoon: var(--lagoon);
   --color-lagoon-dark: var(--lagoon-dark);
   --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-coral: var(--coral);
   --color-mist: var(--mist);
   --color-ink: var(--ink);
   --font-sans: var(--font-body);
@@ -37,7 +42,9 @@ html {
 
 body {
   min-height: 100dvh;
-  background: var(--mist);
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(63, 159, 147, 0.12), transparent 60%),
+    linear-gradient(180deg, #fbf9f3 0%, var(--mist) 100%);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -47,10 +54,9 @@ body {
   font-family: var(--font-heading), system-ui, sans-serif;
 }
 
-/* Signal strip: the recurring visual motif of the product. */
 .signal-strip {
   display: flex;
-  height: 6px;
+  height: 5px;
   width: 100%;
   overflow: hidden;
 }
@@ -61,9 +67,15 @@ body {
 }
 
 .card {
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(24, 49, 47, 0.03);
+}
+
+.panel-muted {
+  background: color-mix(in srgb, var(--sand) 35%, white);
+  border: 1px solid color-mix(in srgb, var(--sand-deep) 45%, transparent);
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -72,8 +84,9 @@ body {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--lagoon);
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--lagoon) 70%, white);
   outline-offset: 2px;
 }
 
@@ -93,7 +106,7 @@ select:focus-visible {
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   border: 2px solid #fff;
-  box-shadow: 0 2px 8px rgb(3 43 58 / 35%);
+  box-shadow: 0 2px 8px rgb(13 47 47 / 30%);
   color: #fff;
   font: 700 12px/1 var(--font-body), sans-serif;
 }
@@ -101,5 +114,5 @@ select:focus-visible {
 .beach-pin.is-selected {
   width: 38px;
   height: 38px;
-  box-shadow: 0 0 0 5px rgb(19 185 167 / 35%), 0 3px 10px rgb(3 43 58 / 40%);
+  box-shadow: 0 0 0 5px rgb(63 159 147 / 28%), 0 3px 10px rgb(13 47 47 / 35%);
 }
